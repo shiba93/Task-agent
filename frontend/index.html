@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Task Agent - DevOps Learning & Productivity</title>
+    <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header class="header">
+            <h1>⚡ Task Agent</h1>
+            <p>DevOps Learning & Productivity</p>
+        </header>
+
+        <!-- Tabs -->
+        <nav class="tabs">
+            <button class="tab active" data-tab="tasks">📋 Tasks</button>
+            <button class="tab" data-tab="flashcards">🎴 Flash Cards</button>
+            <button class="tab" data-tab="addcard">➕ Add Card</button>
+            <button class="tab" data-tab="important">⭐ Important</button>
+        </nav>
+
+        <!-- Tasks Tab -->
+        <section id="tasks-tab" class="tab-content active">
+            <div class="section-header">
+                <h2>My Tasks</h2>
+                <button id="add-task-btn" class="btn btn-primary">+ Add Task</button>
+            </div>
+            <div id="task-list" class="task-list">
+                <!-- Tasks will be loaded here -->
+            </div>
+        </section>
+
+        <!-- Flash Cards Tab -->
+        <section id="flashcards-tab" class="tab-content">
+            <div class="section-header">
+                <h2>DevOps Flash Cards</h2>
+                <select id="topic-select" class="topic-select">
+                    <option value="">All Topics</option>
+                </select>
+            </div>
+            <div class="flashcard-area">
+                <div id="flashcard" class="flashcard">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front">
+                            <div class="flashcard-topic" id="card-topic">Topic</div>
+                            <div class="flashcard-question" id="card-question">Click to load a card</div>
+                        </div>
+                        <div class="flashcard-back">
+                            <div class="flashcard-answer" id="card-answer">Answer will appear here</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flashcard-controls">
+                    <button id="prev-card" class="btn">← Previous</button>
+                    <span id="card-counter">0 / 0</span>
+                    <button id="next-card" class="btn btn-primary">Next →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Add Card Tab -->
+        <section id="addcard-tab" class="tab-content">
+            <div class="section-header">
+                <h2>Add Custom Flash Card</h2>
+            </div>
+            <form id="add-card-form" class="form">
+                <div class="form-group">
+                    <label for="card-topic-input">Topic</label>
+                    <input type="text" id="card-topic-input" placeholder="e.g., Docker, Kubernetes" required>
+                </div>
+                <div class="form-group">
+                    <label for="card-question-input">Question</label>
+                    <textarea id="card-question-input" placeholder="Enter your question..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="card-answer-input">Answer</label>
+                    <textarea id="card-answer-input" placeholder="Enter the answer..." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Add Flash Card</button>
+            </form>
+        </section>
+
+        <!-- Important Tab -->
+        <section id="important-tab" class="tab-content">
+            <div class="section-header">
+                <h2>⭐ Important Tasks</h2>
+                <button id="test-notification" class="btn">🔔 Test Reminder</button>
+            </div>
+            <p class="info-text">Tasks marked as important will trigger a reminder at 4:00 PM IST</p>
+            <div id="important-task-list" class="task-list">
+                <!-- Important tasks will be loaded here -->
+            </div>
+        </section>
+
+        <!-- Add Task Modal -->
+        <div id="add-task-modal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>Add New Task</h2>
+                <form id="add-task-form">
+                    <div class="form-group">
+                        <label for="task-title">Title</label>
+                        <input type="text" id="task-title" placeholder="Task title..." required>
+                    </div>
+                    <div class="form-group">
+                        <label for="task-desc">Description</label>
+                        <textarea id="task-desc" placeholder="Task description..."></textarea>
+                    </div>
+                    <div class="form-group checkbox-group">
+                        <input type="checkbox" id="task-important">
+                        <label for="task-important">⭐ Mark as Important</label>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Add Task</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script src="./src/main.js" type="module"></script>
+</body>
+</html>
